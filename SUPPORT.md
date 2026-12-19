@@ -3,7 +3,7 @@
 ## Community Built
 
 This app is provided as a community contribution by VisiCore Tech and is supported on a best-effort basis. It does not
-carry an official support commitment from Cribl.
+carry an official support commitment from &lt;vendor&gt;.
 
 ## Contributing to the App
 
