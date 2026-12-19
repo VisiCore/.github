@@ -47,3 +47,57 @@ jobs:
 | `run_tflint` | Run `tflint` if `.tflint.hcl` is present | boolean | `true` |
 | `tofu_version` | OpenTofu version to install | string | `1.10.0` |
 | `tflint_version` | TFLint version to install | string | `v0.55.0` |
+
+### Cribl pack checks and release (`cribl-pack-checks.yml`, `cribl-pack-release.yml`)
+
+Shared reusable workflows for validating Cribl Stream and Edge packs and releasing `.crbl` archives when the package version changes.
+
+#### Usage
+
+In your pack repository, add `.github/workflows/pr-checks.yml`:
+
+```yaml
+name: Cribl pack checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  checks:
+    uses: VisiCore/.github/.github/workflows/cribl-pack-checks.yml@main
+```
+
+In your pack repository, add `.github/workflows/release.yml`:
+
+```yaml
+name: Cribl pack release
+
+on:
+  push:
+    branches: [main]
+    paths: [package.json]
+
+jobs:
+  release:
+    if: github.repository != 'VisiCore/vct-visicore-pack-template'
+    permissions:
+      contents: write
+    uses: VisiCore/.github/.github/workflows/cribl-pack-release.yml@main
+    with:
+      dispensary: false
+    secrets: inherit
+```
+
+Both workflows run the shared scripts in `scripts/cribl-pack/` from this repository's `main`. The release caller must pass `secrets: inherit` for the reusable workflow to access its pack's Dispensary token secrets.
+
+#### Inputs
+
+`cribl-pack-checks.yml` takes no inputs. `cribl-pack-release.yml` takes one:
+
+| Input | Description | Type | Default |
+| :--- | :--- | :--- | :--- |
+| `dispensary` | Upload the `.crbl` archive to the Cribl Packs Dispensary | boolean | `false` |
+
+The Dispensary upload stays off unless a pack sets `dispensary: true` and its organization has `DISPENSARY_ENDPOINT` / `PACKS_API_TOKEN` and the `_STAGING` pair for `-staging` tags.
