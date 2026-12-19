@@ -73,12 +73,26 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # The commit an existing tag points to; a version is only ever released from one commit.
+          tag_sha=$(git ls-remote --tags origin "refs/tags/$TAG^{}" | cut -f1)
+          if [[ -z "$tag_sha" ]]; then
+            tag_sha=$(git ls-remote --tags origin "refs/tags/$TAG" | cut -f1)
+          fi
+          same_commit=true
+          if [[ -n "$tag_sha" && "$tag_sha" != "$GITHUB_SHA" ]]; then
+            same_commit=false
+          fi
           if gh release view "$TAG" >/dev/null 2>&1; then
             printf 'Release %s already exists; nothing to release.\n' "$TAG"
             echo "exists=true" >> "$GITHUB_OUTPUT"
           else
+            if [[ "$same_commit" == false ]]; then
+              printf 'Tag %s already points to %s, not this commit; raise the version.\n' "$TAG" "$tag_sha" >&2
+              exit 1
+            fi
             echo "exists=false" >> "$GITHUB_OUTPUT"
           fi
+          echo "same_commit=$same_commit" >> "$GITHUB_OUTPUT"
       - name: Validate and build pack
         id: build
         if: steps.version.outputs.changed == 'true'
@@ -120,8 +134,8 @@ jobs:
           fi
           gh release create "$TAG" "$CRBL_PATH" "${notes_args[@]}"
       - name: Upload pack to the Dispensary
-        # Runs on a rerun too, so a failed upload can be retried after the release exists.
-        if: inputs.dispensary && steps.version.outputs.changed == 'true'
+        # Runs on a rerun too, so a failed upload can be retried, but only for this commit's release.
+        if: inputs.dispensary && steps.version.outputs.changed == 'true' && steps.existing_release.outputs.same_commit == 'true'
         env:
           DISPENSARY_ENDPOINT: ${{ vars.DISPENSARY_ENDPOINT }}
           DISPENSARY_ENDPOINT_STAGING: ${{ vars.DISPENSARY_ENDPOINT_STAGING }}
