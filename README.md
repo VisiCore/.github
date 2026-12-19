@@ -63,7 +63,7 @@ jobs:
     uses: VisiCore/.github/.github/workflows/cribl-pack-checks.yml@main
 ```
 
-`cribl-pack-release.yml` builds the `.crbl` and creates a GitHub release with it when the version in `package.json` has no release yet. The caller needs `contents: write`.
+`cribl-pack-release.yml` builds the `.crbl` and creates a GitHub release with it when the version in `package.json` has no release yet. The caller needs `contents: write`. The steps are in `scripts/cribl-pack-release.sh`.
 
 ```yaml
 name: Cribl pack release

@@ -23,6 +23,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # The release script, checked out under .github so it stays out of the .crbl.
+      - uses: actions/checkout@v7
+        with:
+          repository: VisiCore/.github
+          ref: main
+          path: .github/visicore
+          sparse-checkout: scripts
+
       - name: Release the pack
         env:
           GH_TOKEN: ${{ github.token }}
@@ -32,27 +40,4 @@ jobs:
           PACKS_API_TOKEN: ${{ secrets.PACKS_API_TOKEN }}
           PACKS_API_TOKEN_STAGING: ${{ secrets.PACKS_API_TOKEN_STAGING }}
           REPO_NAME: ${{ github.event.repository.name }}
-        run: |
-          VERSION=$(jq -r .version package.json)
-          if gh release view "v$VERSION" > /dev/null 2>&1; then
-            echo "v$VERSION is already released."
-            exit 0
-          fi
-
-          CRBL="$RUNNER_TEMP/$(jq -r .name package.json)-$VERSION.crbl"
-          tar --exclude-vcs --exclude=./.github -czf "$CRBL" .
-          gh release create "v$VERSION" "$CRBL" --target "$GITHUB_SHA" --generate-notes
-
-          if [ "$DISPENSARY" = true ]; then
-            # A version with -staging in it goes to the staging Dispensary.
-            if [[ "$VERSION" == *-staging* ]]; then
-              ENDPOINT=$DISPENSARY_ENDPOINT_STAGING
-              TOKEN=$PACKS_API_TOKEN_STAGING
-            else
-              ENDPOINT=$DISPENSARY_ENDPOINT
-              TOKEN=$PACKS_API_TOKEN
-            fi
-            curl --fail --location "$ENDPOINT/$REPO_NAME" \
-              --header "Authorization: Bearer $TOKEN" \
-              --form "file=@$CRBL"
-          fi
+        run: .github/visicore/scripts/cribl-pack-release.sh
