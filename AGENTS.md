@@ -38,3 +38,4 @@ or a maintained action) before writing your own. Add no error checking, options 
 needs. A script longer than a few lines goes in `scripts/` as its own file, not inline in a workflow.
 Keep a move apart from a rewrite: a pull request that moves text or code changes nothing else, so a reviewer
 can check it line for line.
+Reuse approved wording, such as the README's Support and Contributing sections, word for word.
