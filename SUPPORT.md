@@ -7,6 +7,6 @@ carry an official support commitment from &lt;vendor&gt;.
 
 ## Contributing to the App
 
-To report an issue, request an enhancement, or contribute, please open an issue or pull request in this repository,
-or connect with **VisiCore Tech** on [Cribl Community Slack](https://cribl-community.slack.com) or at
+To report an issue, request an enhancement, or contribute, please open an issue or pull request in the
+[GitHub repository](https://github.com/VisiCore), or connect with **VisiCore Tech** on [Cribl Community Slack](https://cribl-community.slack.com) or at
 <CriblPacks@VisiCoreTech.com>.
