@@ -1,8 +1,12 @@
 # Support
 
-VisiCore's apps and packs are community contributions, supported on a best-effort basis. They do not carry an
-official support commitment from Cribl or Splunk.
+## Community Built
 
-- Bugs and feature requests: open an issue in the repository.
-- Questions: connect with **VisiCore Tech** on [Cribl Community Slack](https://cribl-community.slack.com), or email
-  <CriblPacks@VisiCoreTech.com>.
+This app is provided as a community contribution by VisiCore Tech and is supported on a best-effort basis. It does not
+carry an official support commitment from Cribl.
+
+## Contributing to the App
+
+To report an issue, request an enhancement, or contribute, please open an issue or pull request in this repository,
+or connect with **VisiCore Tech** on [Cribl Community Slack](https://cribl-community.slack.com) or at
+<CriblPacks@VisiCoreTech.com>.
