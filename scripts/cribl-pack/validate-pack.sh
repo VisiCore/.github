@@ -11,11 +11,15 @@ fail() {
 
 semver_pattern='^(0|[1-9][0-9]*)[.](0|[1-9][0-9]*)[.](0|[1-9][0-9]*)(-((0|[1-9][0-9]*|[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*)([.](0|[1-9][0-9]*|[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*))*))?([+][0-9A-Za-z-]+([.][0-9A-Za-z-]+)*)?$'
 
-for required_file in package.json README.md LICENSE default/pack.yml default/pipelines/route.yml default/pipelines/main/conf.yml data/samples/.gitkeep; do
+# Every VisiCore pack ships its manifest, README and Apache 2.0 license; pipeline names are up to the pack.
+for required_file in package.json README.md LICENSE; do
   if [[ ! -f "$required_file" ]]; then
     fail "$required_file: required file is missing"
   fi
 done
+if [[ ! -d default ]]; then
+  fail "default/: required directory is missing"
+fi
 
 if ! command -v jq >/dev/null 2>&1; then
   fail "jq is required to validate package.json"

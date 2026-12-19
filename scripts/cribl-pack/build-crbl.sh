@@ -17,7 +17,13 @@ fi
 archive="build/$name-$version.crbl"
 mkdir -p build
 
+# data/ is optional; everything else is required by validate-pack.sh.
+inputs=(default package.json README.md LICENSE)
+if [[ -d data ]]; then
+  inputs=(data "${inputs[@]}")
+fi
+
 tar --sort=name --mtime='@0' --owner=0 --group=0 --numeric-owner -cf - \
-  data default package.json README.md LICENSE | gzip -n > "$archive"
+  "${inputs[@]}" | gzip -n > "$archive"
 
 printf '%s\n' "$archive"
