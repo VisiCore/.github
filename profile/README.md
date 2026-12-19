@@ -20,6 +20,4 @@ Start from [vct-visicore-pack-template](https://github.com/VisiCore/vct-visicore
 
 ### Support
 
-VisiCore's apps and packs are community contributions, supported on a best-effort basis. Open an issue in the
-repository, connect with **VisiCore Tech** on [Cribl Community Slack](https://cribl-community.slack.com), or email
-<CriblPacks@VisiCoreTech.com>.
+See [Support](https://github.com/VisiCore/.github/blob/main/SUPPORT.md).
