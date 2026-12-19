@@ -32,12 +32,12 @@ on:
         description: OpenTofu version to install
         type: string
         required: false
-        default: '1.10.0'
+        default: '1.13.12'
       tflint_version:
         description: Version of tflint to install
         type: string
         required: false
-        default: 'v0.55.0'
+        default: 'v0.66.0'
 
 permissions:
   contents: read
@@ -49,7 +49,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Checkout caller repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup OpenTofu
         uses: opentofu/setup-opentofu@v2
@@ -78,7 +78,7 @@ jobs:
 
       - name: Setup TFLint
         if: inputs.run_tflint
-        uses: terraform-linters/setup-tflint@v4
+        uses: terraform-linters/setup-tflint@v6
         with:
           tflint_version: ${{ inputs.tflint_version }}
 

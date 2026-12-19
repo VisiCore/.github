@@ -4,6 +4,8 @@
 
 For more information, please see the article on [creating a default community health file for your organization](https://help.github.com/en/articles/creating-a-default-community-health-file-for-your-organization).
 
+Every pull request here runs [actionlint](https://github.com/rhysd/actionlint) on the workflows.
+
 ---
 
 ## Organization Reusable Workflows
@@ -45,8 +47,8 @@ jobs:
 | `run_validate` | Run `tofu validate -no-color` | boolean | `true` |
 | `run_test` | Run `tofu test -no-color` | boolean | `true` |
 | `run_tflint` | Run `tflint` if `.tflint.hcl` is present | boolean | `true` |
-| `tofu_version` | OpenTofu version to install | string | `1.10.0` |
-| `tflint_version` | TFLint version to install | string | `v0.55.0` |
+| `tofu_version` | OpenTofu version to install | string | `1.13.12` |
+| `tflint_version` | TFLint version to install | string | `v0.66.0` |
 
 ### Cribl pack checks and release (`cribl-pack-checks.yml`, `cribl-pack-release.yml`)
 
