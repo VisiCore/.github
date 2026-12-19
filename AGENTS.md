@@ -36,3 +36,5 @@ the rule off. Cribl packs call the shared workflows in this repository instead o
 Write the most direct, readable code that does the job. Use tools that already exist (on the runner, in the platform,
 or a maintained action) before writing your own. Add no error checking, options or features beyond what the task
 needs. A script longer than a few lines goes in `scripts/` as its own file, not inline in a workflow.
+Keep a move apart from a rewrite: a pull request that moves text or code changes nothing else, so a reviewer
+can check it line for line.
