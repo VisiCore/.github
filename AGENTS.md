@@ -30,3 +30,9 @@ One person develops and a different person reviews. Nobody approves or merges th
 Keep CI simple: lint, build and test, plus [actionlint](https://github.com/rhysd/actionlint) for workflows. Use
 GitHub's own actions at their major version tags (`actions/checkout@v7`). Fix what a linter reports instead of turning
 the rule off. Cribl packs call the shared workflows in this repository instead of copying them.
+
+## Code
+
+Write the most direct, readable code that does the job. Use tools that already exist (on the runner, in the platform,
+or a maintained action) before writing your own. Add no error checking, options or features beyond what the task
+needs. A script longer than a few lines goes in `scripts/` as its own file, not inline in a workflow.
