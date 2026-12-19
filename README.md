@@ -79,7 +79,8 @@ jobs:
       dispensary: false
     secrets:
       PACKS_API_TOKEN: ${{ secrets.PACKS_API_TOKEN }}
+      PACKS_API_TOKEN_STAGING: ${{ secrets.PACKS_API_TOKEN_STAGING }}
 ```
 
-The Dispensary upload is off unless `dispensary: true`; it uses the organization's `DISPENSARY_ENDPOINT` variable and the `PACKS_API_TOKEN` secret.
+The Dispensary upload is off unless `dispensary: true`. It uses the organization's `DISPENSARY_ENDPOINT` variable and `PACKS_API_TOKEN` secret, or `DISPENSARY_ENDPOINT_STAGING` and `PACKS_API_TOKEN_STAGING` for a version with `-staging` in it.
 

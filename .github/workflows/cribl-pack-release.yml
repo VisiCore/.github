@@ -2,7 +2,8 @@ name: Cribl pack release
 
 # Called by a Cribl pack repository on push to main. When the version in
 # package.json has no release yet, builds the .crbl and releases it as
-# v<version>. With dispensary: true, also uploads it to the Cribl Packs Dispensary.
+# v<version>. With dispensary: true, also uploads it to the Cribl Packs Dispensary,
+# or to the staging Dispensary for a version with -staging in it.
 on:
   workflow_call:
     inputs:
@@ -12,6 +13,8 @@ on:
         default: false
     secrets:
       PACKS_API_TOKEN:
+        required: false
+      PACKS_API_TOKEN_STAGING:
         required: false
 
 jobs:
@@ -24,8 +27,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           DISPENSARY: ${{ inputs.dispensary }}
-          DISPENSARY_URL: ${{ vars.DISPENSARY_ENDPOINT }}/${{ github.event.repository.name }}
+          DISPENSARY_ENDPOINT: ${{ vars.DISPENSARY_ENDPOINT }}
+          DISPENSARY_ENDPOINT_STAGING: ${{ vars.DISPENSARY_ENDPOINT_STAGING }}
           PACKS_API_TOKEN: ${{ secrets.PACKS_API_TOKEN }}
+          PACKS_API_TOKEN_STAGING: ${{ secrets.PACKS_API_TOKEN_STAGING }}
+          REPO_NAME: ${{ github.event.repository.name }}
         run: |
           VERSION=$(jq -r .version package.json)
           if gh release view "v$VERSION" > /dev/null 2>&1; then
@@ -38,7 +44,15 @@ jobs:
           gh release create "v$VERSION" "$CRBL" --target "$GITHUB_SHA" --generate-notes
 
           if [ "$DISPENSARY" = true ]; then
-            curl --fail --location "$DISPENSARY_URL" \
-              --header "Authorization: Bearer $PACKS_API_TOKEN" \
+            # A version with -staging in it goes to the staging Dispensary.
+            if [[ "$VERSION" == *-staging* ]]; then
+              ENDPOINT=$DISPENSARY_ENDPOINT_STAGING
+              TOKEN=$PACKS_API_TOKEN_STAGING
+            else
+              ENDPOINT=$DISPENSARY_ENDPOINT
+              TOKEN=$PACKS_API_TOKEN
+            fi
+            curl --fail --location "$ENDPOINT/$REPO_NAME" \
+              --header "Authorization: Bearer $TOKEN" \
               --form "file=@$CRBL"
           fi
