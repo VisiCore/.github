@@ -115,7 +115,7 @@ jobs:
             fi
           fi
           # Staging builds never show as the latest stable release.
-          if [[ "$TAG" == *-staging* ]]; then
+          if [[ "${TAG%%+*}" == *-staging* ]]; then
             notes_args+=(--prerelease)
           fi
           gh release create "$TAG" "$CRBL_PATH" "${notes_args[@]}"
@@ -133,7 +133,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ "$TAG" == *-staging* ]]; then
+          if [[ "${TAG%%+*}" == *-staging* ]]; then
             : "${DISPENSARY_ENDPOINT_STAGING:?DISPENSARY_ENDPOINT_STAGING is required for staging uploads}"
             : "${PACKS_API_TOKEN_STAGING:?PACKS_API_TOKEN_STAGING is required for staging uploads}"
             curl --fail --location "${DISPENSARY_ENDPOINT_STAGING}/${REPOSITORY_NAME}" \

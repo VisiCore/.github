@@ -11,7 +11,7 @@ fail() {
 
 semver_pattern='^(0|[1-9][0-9]*)[.](0|[1-9][0-9]*)[.](0|[1-9][0-9]*)(-((0|[1-9][0-9]*|[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*)([.](0|[1-9][0-9]*|[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*))*))?([+][0-9A-Za-z-]+([.][0-9A-Za-z-]+)*)?$'
 
-for required_file in package.json README.md default/pack.yml default/pipelines/route.yml default/pipelines/main/conf.yml data/samples/.gitkeep; do
+for required_file in package.json README.md LICENSE default/pack.yml default/pipelines/route.yml default/pipelines/main/conf.yml data/samples/.gitkeep; do
   if [[ ! -f "$required_file" ]]; then
     fail "$required_file: required file is missing"
   fi
