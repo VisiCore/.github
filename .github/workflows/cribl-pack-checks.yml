@@ -1,5 +1,7 @@
 name: Cribl pack checks
 
+# Called by a Cribl pack repository on each pull request: lints the pack's
+# YAML and package.json, then builds its .crbl to prove it packages.
 on:
   workflow_call:
 
@@ -7,20 +9,18 @@ permissions:
   contents: read
 
 jobs:
-  checks:
+  check:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out pack repository
-        uses: actions/checkout@v7
-      - name: Check out shared Cribl pack scripts
-        uses: actions/checkout@v7
-        with:
-          repository: VisiCore/.github
-          ref: main
-          path: .visicore
-          sparse-checkout: scripts/cribl-pack
-          persist-credentials: false
-      - name: Validate pack structure
-        run: bash .visicore/scripts/cribl-pack/validate-pack.sh
-      - name: Build pack archive
-        run: bash .visicore/scripts/cribl-pack/build-crbl.sh
+      - uses: actions/checkout@v7
+
+      - name: Lint the pack
+        run: |
+          yamllint -d relaxed default
+          jq -e '.name and .version' package.json > /dev/null
+
+      - name: Build the .crbl
+        run: |
+          mkdir -p build
+          tar --exclude-vcs --exclude=./.github --exclude=./build \
+            -czf "build/$(jq -r .name package.json)-$(jq -r .version package.json).crbl" .

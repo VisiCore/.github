@@ -50,38 +50,26 @@ jobs:
 
 ### Cribl pack checks and release (`cribl-pack-checks.yml`, `cribl-pack-release.yml`)
 
-Shared reusable workflows for validating Cribl Stream and Edge packs and releasing `.crbl` archives when the package version changes.
-
-#### Usage
-
-In your pack repository, add `.github/workflows/pr-checks.yml`:
+`cribl-pack-checks.yml` lints a pack's YAML and `package.json`, then builds its `.crbl` archive.
 
 ```yaml
 name: Cribl pack checks
-
 on:
   pull_request:
-  push:
-    branches: [main]
-
 jobs:
   checks:
     uses: VisiCore/.github/.github/workflows/cribl-pack-checks.yml@main
 ```
 
-In your pack repository, add `.github/workflows/release.yml`:
+`cribl-pack-release.yml` creates a GitHub release with the `.crbl` attached when the version in `package.json` has no release yet.
 
 ```yaml
 name: Cribl pack release
-
 on:
   push:
     branches: [main]
-    paths: [package.json]
-
 jobs:
   release:
-    if: github.repository != 'VisiCore/vct-visicore-pack-template'
     permissions:
       contents: write
     uses: VisiCore/.github/.github/workflows/cribl-pack-release.yml@main
@@ -92,14 +80,5 @@ jobs:
       PACKS_API_TOKEN_STAGING: ${{ secrets.PACKS_API_TOKEN_STAGING }}
 ```
 
-Both workflows run the shared scripts in `scripts/cribl-pack/` from this repository's `main`. The release caller passes only the two Dispensary tokens. A tag with `-staging` becomes a prerelease and uploads to the staging Dispensary.
+The Dispensary upload is off unless `dispensary: true`. A version containing `-staging` uploads to the staging Dispensary.
 
-#### Inputs
-
-`cribl-pack-checks.yml` takes no inputs. `cribl-pack-release.yml` takes one:
-
-| Input | Description | Type | Default |
-| :--- | :--- | :--- | :--- |
-| `dispensary` | Upload the `.crbl` archive to the Cribl Packs Dispensary | boolean | `false` |
-
-The Dispensary upload stays off unless a pack sets `dispensary: true` and its organization has `DISPENSARY_ENDPOINT` / `PACKS_API_TOKEN` and the `_STAGING` pair for `-staging` tags.

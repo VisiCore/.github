@@ -1,19 +1,19 @@
 name: Cribl pack release
 
+# Called by a Cribl pack repository on push to main. When the version in
+# package.json has no release yet, builds the .crbl and creates release
+# v<version> with it attached. The Dispensary upload runs only with dispensary: true.
 on:
   workflow_call:
     inputs:
       dispensary:
-        description: Upload the .crbl to the Cribl Packs Dispensary.
-        required: false
+        description: Upload the pack to the Cribl Packs Dispensary
         type: boolean
         default: false
     secrets:
       PACKS_API_TOKEN:
-        description: Dispensary token for production uploads.
         required: false
       PACKS_API_TOKEN_STAGING:
-        description: Dispensary token for -staging uploads.
         required: false
 
 permissions:
@@ -21,142 +21,56 @@ permissions:
 
 jobs:
   release:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - name: Check out pack repository
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - name: Check out shared Cribl pack scripts
-        uses: actions/checkout@v7
-        with:
-          repository: VisiCore/.github
-          ref: main
-          path: .visicore
-          sparse-checkout: scripts/cribl-pack
-          persist-credentials: false
-      - name: Compare package versions
+      - uses: actions/checkout@v7
+
+      - name: Check for a new version
         id: version
         env:
-          BEFORE_SHA: ${{ github.event.before }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          VERSION=$(jq -er '.version | strings | select(length > 0)' package.json)
-          BEFORE=""
-          if [[ -n "$BEFORE_SHA" && ! "$BEFORE_SHA" =~ ^0+$ ]]; then
-            git fetch --no-tags origin "$BEFORE_SHA"
-            if git cat-file -e "$BEFORE_SHA:package.json" 2>/dev/null; then
-              BEFORE=$(git show "$BEFORE_SHA:package.json" | jq -r 'if (.version | type) == "string" then .version else "" end')
-            fi
-          fi
-          TAG="v$VERSION"
-          if [[ "$VERSION" == "$BEFORE" ]]; then
-            printf "Version %s wasn't bumped; nothing to release.\n" "$VERSION"
-            changed=false
-          else
-            changed=true
-          fi
-          {
-            echo "changed=$changed"
-            echo "version=$VERSION"
-            echo "before=$BEFORE"
-            echo "tag=$TAG"
-          } >> "$GITHUB_OUTPUT"
-      - name: Check for an existing release
-        id: existing_release
-        if: steps.version.outputs.changed == 'true'
-        env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ steps.version.outputs.tag }}
-        shell: bash
         run: |
-          set -euo pipefail
-          # The commit an existing tag points to; a version is only ever released from one commit.
-          tag_sha=$(git ls-remote --tags origin "refs/tags/$TAG^{}" | cut -f1)
-          if [[ -z "$tag_sha" ]]; then
-            tag_sha=$(git ls-remote --tags origin "refs/tags/$TAG" | cut -f1)
-          fi
-          same_commit=true
-          if [[ -n "$tag_sha" && "$tag_sha" != "$GITHUB_SHA" ]]; then
-            same_commit=false
-          fi
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            printf 'Release %s already exists; nothing to release.\n' "$TAG"
-            echo "exists=true" >> "$GITHUB_OUTPUT"
+          TAG="v$(jq -r .version package.json)"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "$TAG is already released."
+            echo "new=false" >> "$GITHUB_OUTPUT"
           else
-            if [[ "$same_commit" == false ]]; then
-              printf 'Tag %s already points to %s, not this commit; raise the version.\n' "$TAG" "$tag_sha" >&2
-              exit 1
-            fi
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-          fi
-          echo "same_commit=$same_commit" >> "$GITHUB_OUTPUT"
-      - name: Validate and build pack
-        id: build
-        if: steps.version.outputs.changed == 'true'
-        shell: bash
-        run: |
-          set -euo pipefail
-          bash .visicore/scripts/cribl-pack/validate-pack.sh
-          echo "archive=$(bash .visicore/scripts/cribl-pack/build-crbl.sh)" >> "$GITHUB_OUTPUT"
-      - name: Tag and create GitHub release
-        if: steps.version.outputs.changed == 'true' && steps.existing_release.outputs.exists == 'false'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BEFORE: ${{ steps.version.outputs.before }}
-          TAG: ${{ steps.version.outputs.tag }}
-          CRBL_PATH: ${{ steps.build.outputs.archive }}
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          origin_tag=$(git ls-remote --tags origin "refs/tags/$TAG")
-          if [[ -z "$origin_tag" ]]; then
-            if ! git show-ref --verify --quiet "refs/tags/$TAG"; then
-              git tag "$TAG"
-            fi
-            git push origin "$TAG"
+            echo "new=true" >> "$GITHUB_OUTPUT"
           fi
 
-          notes_args=(--generate-notes)
-          if [[ -n "$BEFORE" ]]; then
-            previous_tag="v$BEFORE"
-            previous_origin_tag=$(git ls-remote --tags origin "refs/tags/$previous_tag")
-            if [[ -n "$previous_origin_tag" ]]; then
-              notes_args+=(--notes-start-tag "$previous_tag")
-            fi
-          fi
-          # Staging builds never show as the latest stable release.
-          if [[ "${TAG%%+*}" == *-staging* ]]; then
-            notes_args+=(--prerelease)
-          fi
-          gh release create "$TAG" "$CRBL_PATH" "${notes_args[@]}"
-      - name: Upload pack to the Dispensary
-        # Runs on a rerun too, so a failed upload can be retried, but only for this commit's release.
-        if: inputs.dispensary && steps.version.outputs.changed == 'true' && steps.existing_release.outputs.same_commit == 'true'
-        env:
-          DISPENSARY_ENDPOINT: ${{ vars.DISPENSARY_ENDPOINT }}
-          DISPENSARY_ENDPOINT_STAGING: ${{ vars.DISPENSARY_ENDPOINT_STAGING }}
-          PACKS_API_TOKEN: ${{ secrets.PACKS_API_TOKEN }}
-          PACKS_API_TOKEN_STAGING: ${{ secrets.PACKS_API_TOKEN_STAGING }}
-          REPOSITORY_NAME: ${{ github.event.repository.name }}
-          TAG: ${{ steps.version.outputs.tag }}
-          CRBL_PATH: ${{ steps.build.outputs.archive }}
-        shell: bash
+      - name: Build the .crbl
+        if: steps.version.outputs.new == 'true'
         run: |
-          set -euo pipefail
-          if [[ "${TAG%%+*}" == *-staging* ]]; then
-            : "${DISPENSARY_ENDPOINT_STAGING:?DISPENSARY_ENDPOINT_STAGING is required for staging uploads}"
-            : "${PACKS_API_TOKEN_STAGING:?PACKS_API_TOKEN_STAGING is required for staging uploads}"
-            curl --fail --location "${DISPENSARY_ENDPOINT_STAGING}/${REPOSITORY_NAME}" \
-              --header "Authorization: Bearer ${PACKS_API_TOKEN_STAGING}" \
-              --form "file=@${CRBL_PATH}"
-          else
-            : "${DISPENSARY_ENDPOINT:?DISPENSARY_ENDPOINT is required for production uploads}"
-            : "${PACKS_API_TOKEN:?PACKS_API_TOKEN is required for production uploads}"
-            curl --fail --location "${DISPENSARY_ENDPOINT}/${REPOSITORY_NAME}" \
-              --header "Authorization: Bearer ${PACKS_API_TOKEN}" \
-              --form "file=@${CRBL_PATH}"
-          fi
+          mkdir -p build
+          tar --exclude-vcs --exclude=./.github --exclude=./build \
+            -czf "build/$(jq -r .name package.json)-$(jq -r .version package.json).crbl" .
+
+      - name: Create GitHub Release
+        if: steps.version.outputs.new == 'true'
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          files: build/*.crbl
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+
+      # The same upload CriblVision uses, for a .crbl instead of a .tgz.
+      - name: Upload pack to Packs Dispensary (staging)
+        if: inputs.dispensary && steps.version.outputs.new == 'true' && contains(steps.version.outputs.tag, '-staging')
+        run: |
+          CRBL_FILE=$(find build -name '*.crbl' | head -1)
+          if [ -z "$CRBL_FILE" ]; then echo "ERROR: No .crbl found in build/"; exit 1; fi
+          curl --fail --location '${{ vars.DISPENSARY_ENDPOINT_STAGING }}/${{ github.event.repository.name }}' \
+            --header 'Authorization: Bearer ${{ secrets.PACKS_API_TOKEN_STAGING }}' \
+            --form "file=@${CRBL_FILE}"
+
+      - name: Upload pack to Packs Dispensary (prod)
+        if: inputs.dispensary && steps.version.outputs.new == 'true' && !contains(steps.version.outputs.tag, '-staging')
+        run: |
+          CRBL_FILE=$(find build -name '*.crbl' | head -1)
+          if [ -z "$CRBL_FILE" ]; then echo "ERROR: No .crbl found in build/"; exit 1; fi
+          curl --fail --location '${{ vars.DISPENSARY_ENDPOINT }}/${{ github.event.repository.name }}' \
+            --header 'Authorization: Bearer ${{ secrets.PACKS_API_TOKEN }}' \
+            --form "file=@${CRBL_FILE}"
