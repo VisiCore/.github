@@ -87,10 +87,12 @@ jobs:
     uses: VisiCore/.github/.github/workflows/cribl-pack-release.yml@main
     with:
       dispensary: false
-    secrets: inherit
+    secrets:
+      PACKS_API_TOKEN: ${{ secrets.PACKS_API_TOKEN }}
+      PACKS_API_TOKEN_STAGING: ${{ secrets.PACKS_API_TOKEN_STAGING }}
 ```
 
-Both workflows run the shared scripts in `scripts/cribl-pack/` from this repository's `main`. The release caller must pass `secrets: inherit` for the reusable workflow to access its pack's Dispensary token secrets.
+Both workflows run the shared scripts in `scripts/cribl-pack/` from this repository's `main`. The release caller passes only the two Dispensary tokens. A tag with `-staging` becomes a prerelease and uploads to the staging Dispensary.
 
 #### Inputs
 
