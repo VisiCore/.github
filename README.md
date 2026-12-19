@@ -52,7 +52,7 @@ jobs:
 
 ### Cribl pack checks and release (`cribl-pack-checks.yml`, `cribl-pack-release.yml`)
 
-`cribl-pack-checks.yml` lints a pack's YAML and `package.json`, then builds its `.crbl` archive.
+`cribl-pack-checks.yml` lints a pack's YAML.
 
 ```yaml
 name: Cribl pack checks
@@ -63,7 +63,7 @@ jobs:
     uses: VisiCore/.github/.github/workflows/cribl-pack-checks.yml@main
 ```
 
-`cribl-pack-release.yml` creates a GitHub release with the `.crbl` attached when the version in `package.json` has no release yet.
+`cribl-pack-release.yml` builds the `.crbl` and creates a GitHub release with it when the version in `package.json` has no release yet. The caller needs `contents: write`.
 
 ```yaml
 name: Cribl pack release
@@ -79,8 +79,7 @@ jobs:
       dispensary: false
     secrets:
       PACKS_API_TOKEN: ${{ secrets.PACKS_API_TOKEN }}
-      PACKS_API_TOKEN_STAGING: ${{ secrets.PACKS_API_TOKEN_STAGING }}
 ```
 
-The Dispensary upload is off unless `dispensary: true`. A version containing `-staging` uploads to the staging Dispensary.
+The Dispensary upload is off unless `dispensary: true`; it uses the organization's `DISPENSARY_ENDPOINT` variable and the `PACKS_API_TOKEN` secret.
 

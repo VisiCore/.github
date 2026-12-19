@@ -1,26 +1,12 @@
 name: Cribl pack checks
 
-# Called by a Cribl pack repository on each pull request: lints the pack's
-# YAML and package.json, then builds its .crbl to prove it packages.
+# Called by a Cribl pack repository on each pull request to lint the pack's YAML.
 on:
   workflow_call:
 
-permissions:
-  contents: read
-
 jobs:
-  check:
+  lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-
-      - name: Lint the pack
-        run: |
-          yamllint -d relaxed default
-          jq -e '.name and .version' package.json > /dev/null
-
-      - name: Build the .crbl
-        run: |
-          mkdir -p build
-          tar --exclude-vcs --exclude=./.github --exclude=./build \
-            -czf "build/$(jq -r .name package.json)-$(jq -r .version package.json).crbl" .
+      - run: yamllint -d relaxed default

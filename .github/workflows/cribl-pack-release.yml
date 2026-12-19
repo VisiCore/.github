@@ -1,8 +1,8 @@
 name: Cribl pack release
 
 # Called by a Cribl pack repository on push to main. When the version in
-# package.json has no release yet, builds the .crbl and creates release
-# v<version> with it attached. The Dispensary upload runs only with dispensary: true.
+# package.json has no release yet, builds the .crbl and releases it as
+# v<version>. With dispensary: true, also uploads it to the Cribl Packs Dispensary.
 on:
   workflow_call:
     inputs:
@@ -13,11 +13,6 @@ on:
     secrets:
       PACKS_API_TOKEN:
         required: false
-      PACKS_API_TOKEN_STAGING:
-        required: false
-
-permissions:
-  contents: write
 
 jobs:
   release:
@@ -25,52 +20,25 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Check for a new version
-        id: version
+      - name: Release the pack
         env:
           GH_TOKEN: ${{ github.token }}
+          DISPENSARY: ${{ inputs.dispensary }}
+          DISPENSARY_URL: ${{ vars.DISPENSARY_ENDPOINT }}/${{ github.event.repository.name }}
+          PACKS_API_TOKEN: ${{ secrets.PACKS_API_TOKEN }}
         run: |
-          TAG="v$(jq -r .version package.json)"
-          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          if gh release view "$TAG" > /dev/null 2>&1; then
-            echo "$TAG is already released."
-            echo "new=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "new=true" >> "$GITHUB_OUTPUT"
+          VERSION=$(jq -r .version package.json)
+          if gh release view "v$VERSION" > /dev/null 2>&1; then
+            echo "v$VERSION is already released."
+            exit 0
           fi
 
-      - name: Build the .crbl
-        if: steps.version.outputs.new == 'true'
-        run: |
-          mkdir -p build
-          tar --exclude-vcs --exclude=./.github --exclude=./build \
-            -czf "build/$(jq -r .name package.json)-$(jq -r .version package.json).crbl" .
+          CRBL="$RUNNER_TEMP/$(jq -r .name package.json)-$VERSION.crbl"
+          tar --exclude-vcs --exclude=./.github -czf "$CRBL" .
+          gh release create "v$VERSION" "$CRBL" --target "$GITHUB_SHA" --generate-notes
 
-      - name: Create GitHub Release
-        if: steps.version.outputs.new == 'true'
-        uses: softprops/action-gh-release@v3
-        with:
-          tag_name: ${{ steps.version.outputs.tag }}
-          target_commitish: ${{ github.sha }}
-          files: build/*.crbl
-          generate_release_notes: true
-          fail_on_unmatched_files: true
-
-      # The same upload CriblVision uses, for a .crbl instead of a .tgz.
-      - name: Upload pack to Packs Dispensary (staging)
-        if: inputs.dispensary && steps.version.outputs.new == 'true' && contains(steps.version.outputs.tag, '-staging')
-        run: |
-          CRBL_FILE=$(find build -name '*.crbl' | head -1)
-          if [ -z "$CRBL_FILE" ]; then echo "ERROR: No .crbl found in build/"; exit 1; fi
-          curl --fail --location '${{ vars.DISPENSARY_ENDPOINT_STAGING }}/${{ github.event.repository.name }}' \
-            --header 'Authorization: Bearer ${{ secrets.PACKS_API_TOKEN_STAGING }}' \
-            --form "file=@${CRBL_FILE}"
-
-      - name: Upload pack to Packs Dispensary (prod)
-        if: inputs.dispensary && steps.version.outputs.new == 'true' && !contains(steps.version.outputs.tag, '-staging')
-        run: |
-          CRBL_FILE=$(find build -name '*.crbl' | head -1)
-          if [ -z "$CRBL_FILE" ]; then echo "ERROR: No .crbl found in build/"; exit 1; fi
-          curl --fail --location '${{ vars.DISPENSARY_ENDPOINT }}/${{ github.event.repository.name }}' \
-            --header 'Authorization: Bearer ${{ secrets.PACKS_API_TOKEN }}' \
-            --form "file=@${CRBL_FILE}"
+          if [ "$DISPENSARY" = true ]; then
+            curl --fail --location "$DISPENSARY_URL" \
+              --header "Authorization: Bearer $PACKS_API_TOKEN" \
+              --form "file=@$CRBL"
+          fi
