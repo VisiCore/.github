@@ -6,6 +6,39 @@
 
 Cribl in front. Your SIEM behind. VisiCore in between.
 
+### Who we are
+
+Engineers first. Partners you can actually reach.
+
+[VisiCore Technology Group](https://visicoretech.com/) is a premier Splunk, Cribl and CrowdStrike partner. We aid
+enterprises in gaining strategic control of all data gathered within their environments, from initial tech selection
+through production and management. We don’t just monitor, we embed with your team to build your expertise.
+
+- **Choice & control:** Your data, routed and stored where it makes sense, financially and operationally. Any source to
+  any destination.
+- **Expertise you keep:** We embed with your team and teach as we build. When the engagement ends, the know-how stays
+  with you.
+- **Built in the open:** Top content contributor to the Cribl community: apps, packs and CLI tools, free on GitHub.
+
+A premier partner with [Cribl](https://cribl.io) · [Splunk](https://www.splunk.com) ·
+[CrowdStrike](https://www.crowdstrike.com) · [Microsoft](https://www.microsoft.com) · [Google](https://cloud.google.com) ·
+[Tines](https://www.tines.com)
+
+### Recognized by Cribl
+
+- **CriblCon 2026 keynote:** Paul and Andrew were recognized among Cribl’s Community + App Builders.
+- **CriblCon 2026 App Hackathon award:** 🥈 Partner Runner-Up with
+  [Deploy Timeline](https://github.com/Cribl-Community/cc-visicore-deploy-timeline) by Jacob Evans, which shows commits
+  and deployments across every Worker Group and Edge Fleet on one timeline
+  ([winners announcement](https://www.reddit.com/r/cribl/comments/1wvfws9/criblcon_app_hackathon_winners)).
+- **CriblCon 25:** Paul took the stage as a Cribl Community award winner.
+- **Featured by Cribl:** VisiCore goes from idea to app 10x faster.
+
+> “When Cribl released apps, I was super excited and started playing with it right away. The dashboards I’m building
+> are light years ahead of what was possible before and I built things 10x faster than anything previously possible.”
+>
+> Andrew Hendrix, Professional Services Engineer, on [cribl.io/products/apps](https://cribl.io/products/apps/)
+
 ### Top content contributor to the Cribl community
 
 Apps, CLIs and packs we use on real engagements, free to install or fork. Our apps and packs are all on the
@@ -55,27 +88,21 @@ REST collectors, event breakers, pipelines and routes for the sources our client
 
 Building your own? Start from [vct-visicore-pack-template](https://github.com/VisiCore/vct-visicore-pack-template).
 
-### Recognized by Cribl
+### Content Factory℠
 
-- **CriblCon 2026 keynote:** Paul and Andrew were recognized among Cribl’s Community + App Builders.
-- **CriblCon 25:** Paul took the stage as a Cribl Community award winner.
-- **Featured by Cribl:** VisiCore goes from idea to app 10x faster.
+Every organization has unique data needs. We design and deliver custom packs that pull, shape, transform, enrich and
+route your data, and custom Cribl Apps that monitor and act on it.
 
-> “When Cribl released apps, I was super excited and started playing with it right away. The dashboards I’m building
-> are light years ahead of what was possible before and I built things 10x faster than anything previously possible.”
->
-> Andrew Hendrix, Professional Services Engineer, on [cribl.io/products/apps](https://cribl.io/products/apps/)
+### Work with us
 
-### Who we are
+See what your data is really costing you: [schedule a conversation](https://visicoretech.com/contact) or
+[browse services](https://visicoretech.com/services).
 
-[VisiCore Technology Group](https://visicoretech.com/) is a premier Splunk, Cribl and CrowdStrike partner. We aid
-enterprises in gaining strategic control of all data gathered within their environments, from initial tech selection
-through production and management. We don’t just monitor, we embed with your team to build your expertise.
+Remote-first, engineer-led, and building the tools we wish existed. If you live in Cribl and Splunk all day,
+[say hello](https://visicoretech.com/who-we-are#careers).
 
-A premier partner with [Cribl](https://cribl.io) · [Splunk](https://www.splunk.com) ·
-[CrowdStrike](https://www.crowdstrike.com) · [Microsoft](https://www.microsoft.com) · [Google](https://cloud.google.com) ·
-[Tines](https://www.tines.com)
-
+[Website](https://visicoretech.com/) · [LinkedIn](https://www.linkedin.com/company/visicore-technology) ·
+[YouTube](https://www.youtube.com/@VisiCoreTech) · [Support](https://github.com/VisiCore/.github/blob/main/SUPPORT.md)
 ### What we do
 
 We design, implement, maintain and troubleshoot your data infrastructure. Fixed scope. Published briefs. No surprises.
@@ -91,27 +118,3 @@ We design, implement, maintain and troubleshoot your data infrastructure. Fixed 
 | [Resident Engineer](https://www.visicoretech.com/services#resident-engineer) | A named VisiCore engineer embedded with your team, on a predictable monthly allotment, with every task tracked as a ticket in the X10 portal. |
 | [Managed Solutions](https://www.visicoretech.com/services#ongoing) | Comprehensive management of your Splunk and Cribl estate: monitoring and health, business-hours incident response, quarterly upgrades, monthly FinOps reviews, change management through the X10 portal, and a quarterly architecture review. |
 | [Custom statement of work](https://www.visicoretech.com/contact) | Bigger environments, unusual sources, multi-year programs, or a mix of several packages. We write the SOW from the same brief template, so the scope is just as clear. |
-
-### Content Factory℠
-
-Every organization has unique data needs. We design and deliver custom packs that pull, shape, transform, enrich and
-route your data, and custom Cribl Apps that monitor and act on it.
-
-### Work with us
-
-Engineers first. Partners you can actually reach.
-
-- **Choice & control:** Your data, routed and stored where it makes sense, financially and operationally. Any source to
-  any destination.
-- **Expertise you keep:** We embed with your team and teach as we build. When the engagement ends, the know-how stays
-  with you.
-- **Built in the open:** Top content contributor to the Cribl community: apps, packs and CLI tools, free on GitHub.
-
-See what your data is really costing you: [schedule a conversation](https://visicoretech.com/contact) or
-[browse services](https://visicoretech.com/services).
-
-Remote-first, engineer-led, and building the tools we wish existed. If you live in Cribl and Splunk all day,
-[say hello](https://visicoretech.com/who-we-are#careers).
-
-[Website](https://visicoretech.com/) · [LinkedIn](https://www.linkedin.com/company/visicore-technology) ·
-[YouTube](https://www.youtube.com/@VisiCoreTech) · [Support](https://github.com/VisiCore/.github/blob/main/SUPPORT.md)
