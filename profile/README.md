@@ -91,5 +91,5 @@ See what your data is really costing you: [schedule a conversation](https://visi
 Remote-first, engineer-led, and building the tools we wish existed. If you live in Cribl and Splunk all day,
 [say hello](https://visicoretech.com/who-we-are#careers).
 
-[Website](https://visicoretech.com/) · [LinkedIn](https://www.linkedin.com/company/visicore-technology/) ·
+[Website](https://visicoretech.com/) · [LinkedIn](https://www.linkedin.com/company/visicore-technology) ·
 [YouTube](https://www.youtube.com/@VisiCoreTech) · [Support](https://github.com/VisiCore/.github/blob/main/SUPPORT.md)
