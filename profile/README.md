@@ -6,35 +6,6 @@
 
 Cribl in front. Your SIEM behind. VisiCore in between.
 
-[VisiCore Technology Group](https://visicoretech.com/) is a premier Splunk, Cribl and CrowdStrike partner. We aid
-enterprises in gaining strategic control of all data gathered within their environments, from initial tech selection
-through production and management. We don’t just monitor, we embed with your team to build your expertise.
-
-A premier partner with [Cribl](https://cribl.io) · [Splunk](https://www.splunk.com) ·
-[CrowdStrike](https://www.crowdstrike.com) · [Microsoft](https://www.microsoft.com) · [Google](https://cloud.google.com) ·
-[Tines](https://www.tines.com)
-
-### What we do
-
-We design, implement, maintain and troubleshoot your data infrastructure. Fixed scope. Published briefs. No surprises.
-
-| Service | What you get |
-| :--- | :--- |
-| [Cribl Activation](https://www.visicoretech.com/services#cribl-activation) | From signed order to a documented production Cribl deployment in 90 days or less, with your team trained to run it. |
-| [SIEM Migration](https://www.visicoretech.com/services#siem-migration) | Change SIEMs without re-plumbing every source. Cribl decouples collection from the destination, so the move is a routing change, not a rebuild. |
-| [Cribl Deployment Health Check](https://www.visicoretech.com/services/cribl-deployment-health-check) | Remote review of a single Cribl Stream or Edge environment across ten areas, from architecture to performance metrics, ending in a written health report with prioritized recommendations. |
-| [Splunk Health Check & Optimization](https://www.visicoretech.com/services#offerings) | Remote review of one Splunk Cloud or Enterprise deployment, ending in a prioritized fix list. |
-| [Cribl.Cloud Migration](https://www.visicoretech.com/services#offerings) | Migration of a self-hosted Cribl Stream or Edge deployment to Cribl.Cloud: configuration export, test import, validation and a coordinated cutover for up to five worker groups. |
-| [Splunk Cloud Migration](https://www.visicoretech.com/services#offerings) | Migration of a Splunk Enterprise deployment to Splunk Cloud: readiness assessment, app vetting and remediation, knowledge-object and role migration, forwarder cutover, parallel validation and hypercare. |
-| [Resident Engineer](https://www.visicoretech.com/services#resident-engineer) | A named VisiCore engineer embedded with your team, on a predictable monthly allotment, with every task tracked as a ticket in the X10 portal. |
-| [Managed Solutions](https://www.visicoretech.com/services#ongoing) | Comprehensive management of your Splunk and Cribl estate: monitoring and health, business-hours incident response, quarterly upgrades, monthly FinOps reviews, change management through the X10 portal, and a quarterly architecture review. |
-| [Custom statement of work](https://www.visicoretech.com/contact) | Bigger environments, unusual sources, multi-year programs, or a mix of several packages. We write the SOW from the same brief template, so the scope is just as clear. |
-
-### Content Factory℠
-
-Every organization has unique data needs. We design and deliver custom packs that pull, shape, transform, enrich and
-route your data, and custom Cribl Apps that monitor and act on it.
-
 ### Top content contributor to the Cribl community
 
 Apps, CLIs and packs we use on real engagements, free to install or fork. Our apps and packs are all on the
@@ -94,6 +65,37 @@ Building your own? Start from [vct-visicore-pack-template](https://github.com/Vi
 > are light years ahead of what was possible before and I built things 10x faster than anything previously possible.”
 >
 > Andrew Hendrix, Professional Services Engineer, on [cribl.io/products/apps](https://cribl.io/products/apps/)
+
+### Who we are
+
+[VisiCore Technology Group](https://visicoretech.com/) is a premier Splunk, Cribl and CrowdStrike partner. We aid
+enterprises in gaining strategic control of all data gathered within their environments, from initial tech selection
+through production and management. We don’t just monitor, we embed with your team to build your expertise.
+
+A premier partner with [Cribl](https://cribl.io) · [Splunk](https://www.splunk.com) ·
+[CrowdStrike](https://www.crowdstrike.com) · [Microsoft](https://www.microsoft.com) · [Google](https://cloud.google.com) ·
+[Tines](https://www.tines.com)
+
+### What we do
+
+We design, implement, maintain and troubleshoot your data infrastructure. Fixed scope. Published briefs. No surprises.
+
+| Service | What you get |
+| :--- | :--- |
+| [Cribl Activation](https://www.visicoretech.com/services#cribl-activation) | From signed order to a documented production Cribl deployment in 90 days or less, with your team trained to run it. |
+| [SIEM Migration](https://www.visicoretech.com/services#siem-migration) | Change SIEMs without re-plumbing every source. Cribl decouples collection from the destination, so the move is a routing change, not a rebuild. |
+| [Cribl Deployment Health Check](https://www.visicoretech.com/services/cribl-deployment-health-check) | Remote review of a single Cribl Stream or Edge environment across ten areas, from architecture to performance metrics, ending in a written health report with prioritized recommendations. |
+| [Splunk Health Check & Optimization](https://www.visicoretech.com/services#offerings) | Remote review of one Splunk Cloud or Enterprise deployment, ending in a prioritized fix list. |
+| [Cribl.Cloud Migration](https://www.visicoretech.com/services#offerings) | Migration of a self-hosted Cribl Stream or Edge deployment to Cribl.Cloud: configuration export, test import, validation and a coordinated cutover for up to five worker groups. |
+| [Splunk Cloud Migration](https://www.visicoretech.com/services#offerings) | Migration of a Splunk Enterprise deployment to Splunk Cloud: readiness assessment, app vetting and remediation, knowledge-object and role migration, forwarder cutover, parallel validation and hypercare. |
+| [Resident Engineer](https://www.visicoretech.com/services#resident-engineer) | A named VisiCore engineer embedded with your team, on a predictable monthly allotment, with every task tracked as a ticket in the X10 portal. |
+| [Managed Solutions](https://www.visicoretech.com/services#ongoing) | Comprehensive management of your Splunk and Cribl estate: monitoring and health, business-hours incident response, quarterly upgrades, monthly FinOps reviews, change management through the X10 portal, and a quarterly architecture review. |
+| [Custom statement of work](https://www.visicoretech.com/contact) | Bigger environments, unusual sources, multi-year programs, or a mix of several packages. We write the SOW from the same brief template, so the scope is just as clear. |
+
+### Content Factory℠
+
+Every organization has unique data needs. We design and deliver custom packs that pull, shape, transform, enrich and
+route your data, and custom Cribl Apps that monitor and act on it.
 
 ### Work with us
 
