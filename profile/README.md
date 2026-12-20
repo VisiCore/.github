@@ -27,6 +27,10 @@ A premier partner with [Cribl](https://cribl.io) · [Splunk](https://www.splunk.
 ### Recognized by Cribl
 
 - **CriblCon 2026 keynote:** Paul and Andrew were recognized among Cribl’s Community + App Builders.
+- **CriblCon 2026 App Hackathon award:** 🥈 Partner Runner-Up with
+  [Deploy Timeline](https://github.com/Cribl-Community/cc-visicore-deploy-timeline) by Jacob Evans, which shows commits
+  and deployments across every Worker Group and Edge Fleet on one timeline
+  ([winners announcement](https://www.reddit.com/r/cribl/comments/1wvfws9/criblcon_app_hackathon_winners)).
 - **CriblCon 25:** Paul took the stage as a Cribl Community award winner.
 - **Featured by Cribl:** VisiCore goes from idea to app 10x faster.
 
