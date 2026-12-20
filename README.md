@@ -2,7 +2,18 @@
 
 *Community health files and shared workflows for the [@VisiCore](https://github.com/VisiCore) organization*
 
-For more information, please see the article on [creating a default community health file for your organization](https://help.github.com/en/articles/creating-a-default-community-health-file-for-your-organization).
+GitHub uses these files in every VisiCore repository that does not have its own:
+
+| File | Purpose |
+| :--- | :--- |
+| [`SUPPORT.md`](SUPPORT.md) | How to get help |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to contribute |
+| [Issue templates](.github/ISSUE_TEMPLATE) | Bug report and feature request |
+| [Pull request template](.github/pull_request_template.md) | What every pull request describes |
+| [`profile/README.md`](profile/README.md) | The organization's profile page |
+
+For more information, please see the article on
+[creating a default community health file for your organization](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file).
 
 Every pull request here runs [actionlint](https://github.com/rhysd/actionlint) on the workflows.
 
