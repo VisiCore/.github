@@ -8,9 +8,17 @@ Cribl in front. Your SIEM behind. VisiCore in between.
 
 ### Who we are
 
+Engineers first. Partners you can actually reach.
+
 [VisiCore Technology Group](https://visicoretech.com/) is a premier Splunk, Cribl and CrowdStrike partner. We aid
 enterprises in gaining strategic control of all data gathered within their environments, from initial tech selection
 through production and management. We don’t just monitor, we embed with your team to build your expertise.
+
+- **Choice & control:** Your data, routed and stored where it makes sense, financially and operationally. Any source to
+  any destination.
+- **Expertise you keep:** We embed with your team and teach as we build. When the engagement ends, the know-how stays
+  with you.
+- **Built in the open:** Top content contributor to the Cribl community: apps, packs and CLI tools, free on GitHub.
 
 A premier partner with [Cribl](https://cribl.io) · [Splunk](https://www.splunk.com) ·
 [CrowdStrike](https://www.crowdstrike.com) · [Microsoft](https://www.microsoft.com) · [Google](https://cloud.google.com) ·
@@ -82,14 +90,6 @@ Every organization has unique data needs. We design and deliver custom packs tha
 route your data, and custom Cribl Apps that monitor and act on it.
 
 ### Work with us
-
-Engineers first. Partners you can actually reach.
-
-- **Choice & control:** Your data, routed and stored where it makes sense, financially and operationally. Any source to
-  any destination.
-- **Expertise you keep:** We embed with your team and teach as we build. When the engagement ends, the know-how stays
-  with you.
-- **Built in the open:** Top content contributor to the Cribl community: apps, packs and CLI tools, free on GitHub.
 
 See what your data is really costing you: [schedule a conversation](https://visicoretech.com/contact) or
 [browse services](https://visicoretech.com/services).
