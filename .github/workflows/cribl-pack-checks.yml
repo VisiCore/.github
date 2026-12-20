@@ -1,0 +1,12 @@
+name: Cribl pack checks
+
+# Called by a Cribl pack repository on each pull request to lint the pack's YAML.
+on:
+  workflow_call:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: yamllint -d relaxed default

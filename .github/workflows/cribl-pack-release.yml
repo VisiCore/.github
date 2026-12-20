@@ -1,0 +1,43 @@
+name: Cribl pack release
+
+# Called by a Cribl pack repository on push to main. When the version in
+# package.json has no release yet, builds the .crbl and releases it as
+# v<version>. With dispensary: true, also uploads it to the Cribl Packs Dispensary,
+# or to the staging Dispensary for a version with -staging in it.
+on:
+  workflow_call:
+    inputs:
+      dispensary:
+        description: Upload the pack to the Cribl Packs Dispensary
+        type: boolean
+        default: false
+    secrets:
+      PACKS_API_TOKEN:
+        required: false
+      PACKS_API_TOKEN_STAGING:
+        required: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # The release script, checked out under .github so it stays out of the .crbl.
+      - uses: actions/checkout@v7
+        with:
+          repository: VisiCore/.github
+          ref: main
+          path: .github/visicore
+          sparse-checkout: scripts
+
+      - name: Release the pack
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISPENSARY: ${{ inputs.dispensary }}
+          DISPENSARY_ENDPOINT: ${{ vars.DISPENSARY_ENDPOINT }}
+          DISPENSARY_ENDPOINT_STAGING: ${{ vars.DISPENSARY_ENDPOINT_STAGING }}
+          PACKS_API_TOKEN: ${{ secrets.PACKS_API_TOKEN }}
+          PACKS_API_TOKEN_STAGING: ${{ secrets.PACKS_API_TOKEN_STAGING }}
+          REPO_NAME: ${{ github.event.repository.name }}
+        run: .github/visicore/scripts/cribl-pack-release.sh
