@@ -10,9 +10,13 @@ Cribl in front. Your SIEM behind. VisiCore in between.
 enterprises in gaining strategic control of all data gathered within their environments, from initial tech selection
 through production and management. We don’t just monitor, we embed with your team to build your expertise.
 
+A premier partner with [Cribl](https://cribl.io) · [Splunk](https://www.splunk.com) ·
+[CrowdStrike](https://www.crowdstrike.com) · [Microsoft](https://www.microsoft.com) · [Google](https://cloud.google.com) ·
+[Tines](https://www.tines.com)
+
 ### Content Factory℠
 
-Every organization has unique data needs. We design and deliver custom Packs that pull, shape, transform, enrich and
+Every organization has unique data needs. We design and deliver custom packs that pull, shape, transform, enrich and
 route your data, and custom Cribl Apps that monitor and act on it.
 
 ### Top content contributor to the Cribl community
